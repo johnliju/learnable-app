@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LearnAble_Final_Report.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="learnable--final-report">LearnAble — Final Report</h1>
+<h3 id="the-pennsylvania-state-university">The Pennsylvania State University</h3>
+<h3 id="college-of-information-sciences-and-technology">College of Information Sciences and Technology</h3>
+<h3 id="senior-capstone-project--ist-440">Senior Capstone Project — IST 440</h3>
+<hr>
+<p><strong>Prepared by:</strong> [Your Name]</p>
+<hr>
+<h2 id="abstract">ABSTRACT</h2>
+<p>This report describes the background, development, and outcome of the LearnAble web application created as a Senior Capstone project. Students with learning disabilities such as dyslexia, ADHD, and reading comprehension difficulties face significant barriers when studying dense academic material. LearnAble directly addresses this problem by providing a locally-hosted, AI-powered study workspace that transforms uploaded documents into accessible learning artifacts. The application has five core features: (1) AI-generated document summaries at adjustable reading levels, (2) customizable flashcard sets, (3) audio-friendly podcast scripts with text-to-speech playback, (4) a grounded document chat assistant, and (5) a comprehensive accessibility control panel including dyslexia-friendly fonts, font size, line spacing, focus mode, and jargon reduction. The system runs entirely on the user's local machine using Ollama as the AI backend, ensuring privacy and offline capability. A demo mode fallback is provided when no local AI is available. The application was built using Next.js 14, React, and TypeScript. Testing verified core AI features, fallback behavior, file parsing, and accessibility controls.</p>
+<hr>
+<h2 id="table-of-contents">TABLE OF CONTENTS</h2>
+<ol>
+<li>Abstract</li>
+<li>Introduction
+<ul>
+<li>Problem Statement</li>
+<li>Motivation</li>
+<li>Objective</li>
+<li>End User Needs</li>
+</ul>
+</li>
+<li>Literature Survey
+<ul>
+<li>Literature Review</li>
+<li>Assessment of Available Solutions</li>
+<li>Pros and Cons</li>
+</ul>
+</li>
+<li>Requirement Specifications
+<ul>
+<li>Market Requirement Analysis</li>
+<li>Design Requirement Analysis</li>
+<li>Constraints</li>
+<li>Assumptions</li>
+<li>Outcome Criteria</li>
+<li>Risks</li>
+</ul>
+</li>
+<li>System Development
+<ul>
+<li>Concept Generation</li>
+<li>System Planning</li>
+<li>Design Process</li>
+<li>System Design</li>
+<li>Functional Decomposition</li>
+</ul>
+</li>
+<li>Testing and Verification</li>
+<li>Conclusion
+<ul>
+<li>Changes in Development</li>
+<li>Challenges</li>
+<li>Lessons Learned</li>
+</ul>
+</li>
+<li>Future Work</li>
+<li>References</li>
+</ol>
+<hr>
+<h2 id="introduction">INTRODUCTION</h2>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>A documented challenge facing students with learning disabilities is the inability to efficiently extract and retain key information from dense academic documents. Students with dyslexia, ADHD, processing disorders, and low reading fluency often spend disproportionate amounts of time on reading tasks compared to their peers, leading to academic setbacks and discouragement. Existing study tools — such as generic flashcard apps and online summarizers — do not account for reading level, accessibility needs, or privacy concerns. There is a need for a study tool that adapts to the learner, not the other way around.</p>
+<h3 id="motivation">Motivation</h3>
+<p>All learning should be accessible. As future information science professionals, the development team recognized that technology has long been available to assist learners with disabilities, yet the tools either rely on cloud AI services that expose private study material, or they lack the accessibility controls that learners with disabilities actually need. This project was motivated by the desire to build something practical: a study workspace that any student could run locally, privately, and configure to their own reading needs.</p>
+<h3 id="objective">Objective</h3>
+<p>The specific objectives are to allow a user to upload academic documents in multiple formats (PDF, DOCX, TXT, Markdown), generate AI-powered summaries at a selected reading level, produce customizable flashcard sets, create audio-friendly podcast scripts with playback, and engage in a grounded document chat. Accessibility controls including font size, line spacing, dyslexia-friendly typography, dark mode, focus mode, and jargon reduction are to be fully configurable and persist between sessions.</p>
+<h3 id="end-user-needs">End User Needs</h3>
+<p>The targeted end users are students in secondary and post-secondary education who have learning disabilities or reading difficulties, or who simply wish to study more efficiently. According to the National Center for Learning Disabilities (2017), approximately 1 in 5 students in the United States has a learning or attention issue. These students frequently require accommodations such as extended reading time and simplified language — accommodations that are not built into most self-study tools. Additionally, students who upload personal notes and academic materials are sensitive to privacy; a local-only AI backend directly addresses this concern.</p>
+<hr>
+<h2 id="literature-survey">LITERATURE SURVEY</h2>
+<h3 id="literature-review">Literature Review</h3>
+<p>The intersection of artificial intelligence and accessibility in education has grown substantially in the past decade. Large language models (LLMs) have shown considerable promise for document summarization, question answering, and content adaptation (Brown et al., 2020). Studies in educational technology have demonstrated that adaptive reading tools improve comprehension scores among students with dyslexia and reading comprehension difficulties. Specifically, font modifications, increased line spacing, and simplified vocabulary have been shown to reduce cognitive load for these learners (Rello &amp; Baeza-Yates, 2013).</p>
+<p>The emergence of locally-run LLMs — made accessible to consumer hardware through tools such as Ollama and the llama.cpp engine — has created an opportunity for privacy-preserving AI applications. Research in retrieval-augmented generation (RAG) shows that grounding an LLM's responses in user-provided source documents significantly reduces hallucination and improves factual accuracy (Lewis et al., 2020), which is especially important in an academic context where incorrect information can harm a student's understanding of course material.</p>
+<p>Text-to-speech (TTS) technology has been widely used as an assistive technology for learners with dyslexia. Studies have found that audio-assisted reading improves decoding and comprehension for students who struggle with reading fluency (Wood et al., 2018). Incorporating TTS directly into a study tool removes friction from the accommodation process.</p>
+<p>Flashcard-based spaced repetition has a well-documented effect on long-term retention of information (Ebbinghaus, 1885; Kornell, 2009). Automatically generating flashcards from source material reduces the burden of manual card creation, which can be a significant barrier for students with learning disabilities who already spend extra time on reading tasks.</p>
+<h3 id="assessment-of-available-solutions">Assessment of Available Solutions</h3>
+<p>Several commercial and open-source tools partially address this problem space. Quizlet allows users to create flashcards and includes some AI features, but requires an internet connection, charges for AI features, and does not offer accessibility adaptations for reading level or dyslexia. Notion AI and ChatGPT can summarize documents but do not run locally, raising significant privacy concerns for students who upload assignment or exam material. Google's NotebookLM provides grounded document chat but is entirely cloud-based and offers no accessibility control layer. Microsoft's Immersive Reader provides excellent reading accessibility features but does not generate study artifacts. None of the reviewed solutions combines local AI, accessibility controls, and multi-format document study tools in a single application.</p>
+<h3 id="pros-and-cons">Pros and Cons</h3>
+<p>The primary advantage of LearnAble over existing tools is that it runs entirely locally. No document content is sent to an external server. The local Ollama backend supports a wide variety of open-source models, giving users the ability to choose the model that best suits their hardware and quality requirements. The integrated accessibility panel — with dyslexia fonts, line spacing, font size, focus mode, and reading level — goes beyond what any competing study tool currently offers in a single interface.</p>
+<p>The primary disadvantage is the setup requirement: users must install Ollama and download a model before AI features are available. A demo mode fallback ensures the application is still usable without Ollama, but output quality is significantly reduced. Additionally, local models run slower than cloud-based AI on lower-end hardware.</p>
+<hr>
+<h2 id="requirement-specifications">REQUIREMENT SPECIFICATIONS</h2>
+<h3 id="market-requirement-analysis">Market Requirement Analysis</h3>
+<p>The global assistive technology market for education was valued at approximately $2.7 billion in 2022 and is projected to grow at a compound annual growth rate of 7.4% through 2030 (Grand View Research, 2023). Within this, AI-powered educational tools represent a rapidly expanding segment. The National Center for Education Statistics reports that 14% of all U.S. public school students (approximately 7.3 million children) received special education services under IDEA in the 2020–21 school year, with many more receiving informal accommodations at the college level.</p>
+<p>There is a clear gap in the market for a study tool that combines AI generation, local privacy, and genuine accessibility controls. Most AI study tools target neurotypical learners and add accessibility as an afterthought. LearnAble was designed from the ground up with accessibility as a primary engineering requirement.</p>
+<h3 id="design-requirement-analysis">Design Requirement Analysis</h3>
+<p>The application was required to:</p>
+<ul>
+<li>Accept file uploads in PDF, DOCX, TXT, and Markdown formats and extract plain text reliably.</li>
+<li>Support multiple documents simultaneously, allowing the user to select one or many as the active study context.</li>
+<li>Generate summaries, flashcards, and podcast scripts using a configurable local AI model via the Ollama API.</li>
+<li>Support a grounded chat interface where answers are retrieved from source document chunks rather than general LLM knowledge.</li>
+<li>Offer reading level options from Grade 2 through College, applied to all AI-generated content.</li>
+<li>Include accessibility controls (font size, line spacing, dyslexia font, focus mode, dark mode, jargon reduction) that persist across sessions via localStorage.</li>
+<li>Operate in a demo fallback mode when Ollama is unavailable.</li>
+<li>Allow export of summaries, flashcards, and podcast scripts as plain text files.</li>
+</ul>
+<h3 id="constraints">Constraints</h3>
+<p>Several constraints shaped development decisions:</p>
+<ul>
+<li><strong>Hardware</strong>: Local AI inference requires a machine capable of running Ollama with a model such as <code>phi:latest</code> or <code>llama3.1:8b</code>. Low-end machines may experience slow generation times.</li>
+<li><strong>Model availability</strong>: The quality of AI output depends on which Ollama model is installed. Smaller models may produce lower-quality summaries or malformed JSON.</li>
+<li><strong>File size</strong>: Document content is truncated to 18,000 characters when sent to the AI, limiting the completeness of analysis on very long documents.</li>
+<li><strong>Privacy and network</strong>: The application was designed to be network-independent after setup. No external API keys are required.</li>
+<li><strong>Development timeline</strong>: The application was built within a single academic semester, limiting the breadth of features that could be implemented and tested.</li>
+<li><strong>Browser speech synthesis</strong>: The podcast playback feature relies on the browser's built-in Web Speech API, which varies significantly in voice quality across platforms.</li>
+</ul>
+<h3 id="assumptions">Assumptions</h3>
+<p>It is assumed that:</p>
+<ul>
+<li>The user has a Windows, macOS, or Linux machine capable of running Node.js and Ollama.</li>
+<li>The popularity of local LLMs will continue to grow, making the setup process more familiar to end users over time.</li>
+<li>Students uploading material to a local-only application are comfortable with a self-hosted tool.</li>
+<li>The Ollama HTTP API at <code>http://127.0.0.1:11434</code> remains the standard interface for local model interaction.</li>
+</ul>
+<h3 id="outcome-criteria">Outcome Criteria</h3>
+<p>The project is considered successful if:</p>
+<ol>
+<li>A user can upload a PDF, DOCX, TXT, or Markdown file and have its text extracted correctly.</li>
+<li>A user can generate a summary, flashcard set, and podcast script from the uploaded document using a local Ollama model.</li>
+<li>A user can ask questions about the document in the chat panel and receive grounded, source-cited answers.</li>
+<li>All accessibility controls (font size, line spacing, dyslexia mode, focus mode, dark mode, reading level, jargon reduction) function correctly and persist between page refreshes.</li>
+<li>The application falls back to demo mode gracefully when Ollama is not running.</li>
+</ol>
+<h3 id="risks">Risks</h3>
+<p>The primary risks are:</p>
+<ul>
+<li><strong>Model hallucination</strong>: Even with grounded prompts, smaller local models may produce inaccurate summaries or flashcard answers. A student relying on incorrect information could perform worse on assessments.</li>
+<li><strong>JSON parsing failures</strong>: AI-generated JSON is parsed client-side. Malformed output triggers the fallback, which is of significantly lower quality than the AI output.</li>
+<li><strong>Setup barrier</strong>: Students who are not technically proficient may struggle to install Ollama and download a model, preventing them from accessing the core AI features.</li>
+<li><strong>Speech synthesis quality</strong>: On some systems, the Web Speech API produces robotic or difficult-to-understand audio, which could be counterproductive for learners with reading difficulties.</li>
+</ul>
+<hr>
+<h2 id="system-development">SYSTEM DEVELOPMENT</h2>
+<h3 id="concept-generation">Concept Generation</h3>
+<p>The project began with the observation that existing AI study tools force students to choose between capability and privacy. Cloud-based tools (ChatGPT, Quizlet AI, NotebookLM) offer strong AI output but process student documents on external servers. Meanwhile, the emergence of lightweight local LLMs through Ollama made it feasible for a student's own machine to run a capable language model.</p>
+<p>The core concept became: a study workspace that runs entirely locally, adapts its output to the student's reading level, and provides the accessibility features that learners with disabilities need but cannot find in a single tool. The five main study features — summary, flashcards, podcast, chat, and accessibility controls — were identified as the minimum viable set of tools that would make the application genuinely useful for a student with a learning disability.</p>
+<h3 id="system-planning">System Planning</h3>
+<p>The development effort was planned across four categories: frontend, backend API routes, AI integration, and accessibility. The initial Gantt chart divided the semester into three phases:</p>
+<p><strong>Phase 1 (Weeks 1–4): Foundation</strong></p>
+<ul>
+<li>Set up Next.js project with TypeScript</li>
+<li>Implement document upload and text extraction (PDF, DOCX, TXT, MD)</li>
+<li>Integrate Ollama API client (<code>lib/ollama.ts</code>)</li>
+<li>Build document library and selection state</li>
+</ul>
+<p><strong>Phase 2 (Weeks 5–9): Core Features</strong></p>
+<ul>
+<li>Implement <code>/api/summarize</code>, <code>/api/flashcards</code>, <code>/api/podcast</code> routes</li>
+<li>Build the grounded chat with chunk retrieval (<code>/api/chat</code>)</li>
+<li>Implement demo mode fallback for all AI routes</li>
+<li>Connect frontend to all API routes</li>
+</ul>
+<p><strong>Phase 3 (Weeks 10–13): Accessibility and Polish</strong></p>
+<ul>
+<li>Build full accessibility settings panel</li>
+<li>Implement localStorage persistence</li>
+<li>Implement export functions</li>
+<li>Add dark mode, focus mode, dyslexia typography</li>
+<li>Testing and bug fixes</li>
+</ul>
+<h3 id="design-process">Design Process</h3>
+<p>The design process followed an agile approach. Feature decisions were made iteratively based on testing with the actual Ollama API. Key decisions made during development:</p>
+<p><strong>Frontend Framework</strong>: Next.js 14 with the App Router was selected over plain React because it provides both the frontend UI and the backend API routes in a single project, eliminating the need for a separate server. This simplified deployment significantly.</p>
+<p><strong>AI Backend</strong>: Ollama was chosen over cloud AI APIs because it satisfies the core privacy requirement. The <code>phi:latest</code> model was chosen as the default because it is small enough to run on most consumer hardware, but the model dropdown dynamically lists all installed models, allowing users to switch to more capable models.</p>
+<p><strong>RAG Chat Architecture</strong>: The chat feature uses a custom lightweight retrieval approach. Documents are split into overlapping chunks of 1,000 characters with 180-character overlap. Chunks are scored against the user's query using a simple token-match scoring function. The top 6 chunks are included in the prompt context. This avoids the need for a vector database while still grounding responses in source material.</p>
+<p><strong>Fallback Mode</strong>: Every API route catches errors and returns a deterministic fallback response. This ensures the application is always usable, even during model loading, network issues, or JSON parsing failures. The mode (<code>ai</code> or <code>demo</code>) is surfaced in the UI so the user always knows which type of output they are viewing.</p>
+<p><strong>Accessibility Architecture</strong>: All accessibility settings are stored in component state and persisted to <code>localStorage</code> under a single key. They are applied via inline CSS (<code>readingStyle</code>) and conditional class names on the root element, making them universally effective across all content displayed in the application.</p>
+<h3 id="system-design">System Design</h3>
+<p>The application is organized into the following layers:</p>
+<p><strong>Frontend Layer — <code>components/LearnAbleApp.tsx</code></strong></p>
+<p>The single-page React component manages all application state and coordinates between the document library, the AI feature tabs, and the settings panel. It is organized into three columns:</p>
+<ul>
+<li>Left sidebar: source material management (upload, notes, file list with selection)</li>
+<li>Main workspace: tabbed output area (summary, flashcards, podcast, chat, settings)</li>
+<li>Right sidebar: document preview</li>
+</ul>
+<p><strong>Backend API Layer — <code>app/api/</code></strong></p>
+<p>Seven Next.js API routes handle server-side logic:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/upload</code></td>
+<td>Parses uploaded files using <code>pdf-parse</code> (PDF) and <code>mammoth</code> (DOCX), returning plain text</td>
+</tr>
+<tr>
+<td><code>/api/summarize</code></td>
+<td>Generates a title, bullet points, and paragraph summary</td>
+</tr>
+<tr>
+<td><code>/api/flashcards</code></td>
+<td>Generates N flashcard question/answer pairs</td>
+</tr>
+<tr>
+<td><code>/api/podcast</code></td>
+<td>Generates a structured podcast script (title, intro, segments, outro)</td>
+</tr>
+<tr>
+<td><code>/api/chat</code></td>
+<td>Retrieves relevant document chunks and generates a grounded reply</td>
+</tr>
+<tr>
+<td><code>/api/models</code></td>
+<td>Queries Ollama for the list of installed models</td>
+</tr>
+<tr>
+<td><code>/api/health</code></td>
+<td>Checks whether Ollama is reachable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AI Client Layer — <code>lib/ollama.ts</code></strong></p>
+<p>All Ollama communication goes through two functions:</p>
+<ul>
+<li><code>generateText(model, system, prompt)</code> — returns raw text</li>
+<li><code>generateJSON&lt;T&gt;(model, system, prompt, fallback)</code> — returns parsed JSON, or <code>fallback</code> on parse failure</li>
+</ul>
+<p><strong>Utility Layer — <code>lib/utils.ts</code></strong></p>
+<p>Contains pure functions for text chunking, chunk scoring, document combining, and all fallback content generators.</p>
+<h3 id="functional-decomposition">Functional Decomposition</h3>
+<p>The application can be decomposed into two primary user workflows:</p>
+<p><strong>Workflow 1 — Document Study (Summary, Flashcards, Podcast)</strong></p>
+<ol>
+<li>User uploads one or more files → <code>/api/upload</code> extracts text → documents stored in state</li>
+<li>User selects active documents (one or many)</li>
+<li>User clicks a study action button</li>
+<li>Frontend sends combined document text + settings to the appropriate API route</li>
+<li>API route constructs a system prompt + user prompt with reading level and jargon settings</li>
+<li>Ollama generates a response; JSON is parsed and returned</li>
+<li>Frontend renders the output in the active tab; export button writes to <code>.txt</code> file</li>
+</ol>
+<p><strong>Workflow 2 — Grounded Chat</strong></p>
+<ol>
+<li>User selects active documents</li>
+<li>User types a question and presses Enter or Send</li>
+<li>Frontend sends message history + active document content to <code>/api/chat</code></li>
+<li>Server splits all document content into chunks with overlap</li>
+<li>Each chunk is scored against the user's query using token matching</li>
+<li>Top 6 scoring chunks are assembled into the prompt context</li>
+<li>Ollama generates a grounded reply citing source numbers</li>
+<li>Reply and source chunk previews are displayed in the chat panel</li>
+</ol>
+<hr>
+<h2 id="testing-and-verification">TESTING AND VERIFICATION</h2>
+<p>Testing was conducted against each engineering requirement identified in the Design Requirement Analysis.</p>
+<p><strong>Test Case 1 — File Upload and Text Extraction</strong></p>
+<p><em>Test</em>: Upload a PDF file, a DOCX file, a TXT file, and a Markdown file.
+<em>Expected</em>: Each file's text content appears in the document preview panel.
+<em>Result</em>: PDF and DOCX files parsed correctly using <code>pdf-parse</code> and <code>mammoth</code>. TXT and MD files decoded as UTF-8. Files with no extractable text return an empty content string, handled gracefully by the fallback.
+<em>Verification</em>: Engineering requirement for multi-format file support is satisfied.</p>
+<p><strong>Test Case 2 — AI Summary Generation</strong></p>
+<p><em>Test</em>: With Ollama running and <code>phi:latest</code> loaded, upload a document and click &quot;Make Summary.&quot;
+<em>Expected</em>: A title, bullet list, and paragraph appear in the Summary tab. The mode badge shows &quot;AI mode.&quot;
+<em>Result</em>: Summary generated successfully. Reading level and jargon reduction settings were reflected in the output vocabulary.
+<em>Verification</em>: AI summary requirement satisfied.</p>
+<p><strong>Test Case 3 — Demo Mode Fallback</strong></p>
+<p><em>Test</em>: Stop the Ollama server and generate a summary.
+<em>Expected</em>: The application does not crash. Output appears in the Summary tab. The mode badge shows &quot;Demo mode.&quot;
+<em>Result</em>: The try/catch block in <code>/api/summarize</code> triggered correctly. <code>fallbackSummary()</code> returned the first four sentences from the document as bullets and a combined paragraph.
+<em>Verification</em>: Fallback mode requirement satisfied.</p>
+<p><strong>Test Case 4 — Flashcard Count Control</strong></p>
+<p><em>Test</em>: Set the flashcard count slider to 3, then to 15. Generate flashcards for both settings.
+<em>Expected</em>: Exactly 3 cards returned for the first run; exactly 15 for the second.
+<em>Result</em>: The <code>safeCount</code> clamp (<code>Math.max(3, Math.min(20, count))</code>) functioned correctly. AI output was sliced to the requested count.
+<em>Verification</em>: Flashcard count requirement satisfied.</p>
+<p><strong>Test Case 5 — Grounded Chat Does Not Hallucinate Outside Source</strong></p>
+<p><em>Test</em>: Upload a document about machine learning privacy. Ask the chat &quot;What is the population of France?&quot;
+<em>Expected</em>: The assistant responds that the answer is not in the selected documents.
+<em>Result</em>: The system prompt instruction (&quot;Answer only from the retrieved source context. If the answer is not in the sources, say that clearly.&quot;) caused the model to correctly respond that the question was outside the document content.
+<em>Verification</em>: Grounded chat requirement satisfied.</p>
+<p><strong>Test Case 6 — Accessibility Persistence</strong></p>
+<p><em>Test</em>: Enable dyslexia-friendly mode, set font size to 22px, set line spacing to 2.5. Refresh the page.
+<em>Expected</em>: All settings are restored from localStorage.
+<em>Result</em>: The <code>loadState()</code> function correctly restored all settings from <code>localStorage</code> on component mount.
+<em>Verification</em>: Persistence requirement satisfied.</p>
+<p><strong>Test Case 7 — Multi-Document Selection</strong></p>
+<p><em>Test</em>: Upload two documents and Ctrl+Click to activate both. Generate a summary.
+<em>Expected</em>: The summary reflects content from both documents.
+<em>Result</em>: <code>combineDocs()</code> correctly concatenated both document contents with source labels. The AI received both documents in the prompt context.
+<em>Verification</em>: Multi-document requirement satisfied.</p>
+<hr>
+<h2 id="conclusion">CONCLUSION</h2>
+<h3 id="changes-in-development">Changes in Development</h3>
+<p>The original plan included integration with a vector database (such as ChromaDB) for the chat feature's retrieval. During development, it became clear that running a vector database alongside Ollama and the Next.js server added significant setup complexity for end users. This was replaced with the lightweight token-scoring chunk retrieval approach implemented in <code>lib/utils.ts</code>. While less semantically sophisticated than vector similarity search, the approach is fast, requires no additional dependencies, and performs adequately for the document sizes typical of academic study material.</p>
+<p>The podcast feature was originally planned to integrate with a dedicated TTS engine such as Coqui TTS. This was descoped to the browser's built-in <code>window.speechSynthesis</code> API due to the difficulty of packaging and distributing a local TTS model alongside the application within the project timeline. The trade-off is a significant reduction in audio quality on some platforms.</p>
+<h3 id="challenges">Challenges</h3>
+<p>The most significant technical challenge was reliable JSON parsing from local LLM output. Smaller models such as <code>phi:latest</code> frequently wrapped JSON in markdown code fences (<code>```json</code>) or produced partially malformed JSON despite the prompt instruction to return valid JSON only. The <code>generateJSON</code> function in <code>lib/ollama.ts</code> handles this with a two-pass parsing strategy: first attempting direct parse, then attempting to extract the substring between the first <code>{</code> and last <code>}</code> if the direct parse fails. This improved reliability substantially but did not eliminate all failures, making the fallback mode an essential part of the user experience.</p>
+<p>A second challenge was managing React state across a complex single-component architecture. The number of state variables required for all features and settings grew quickly. In a production application this would be refactored into a proper state management solution such as Zustand or the React Context API.</p>
+<p>The Ollama setup process was a practical challenge throughout development and testing. The application is not runnable in its full form without Ollama installed, and Ollama is not always available in the system PATH, which caused difficulties when running the application in certain shell environments.</p>
+<h3 id="lessons-learned">Lessons Learned</h3>
+<p>The most important lesson from this project is to plan for failure states from the beginning. The demo fallback mode was conceived early and implemented alongside every AI feature. This proved invaluable during development — when models were loading or when testing in environments without Ollama, the application remained functional and testable. Building the fallback after the fact would have been significantly more difficult.</p>
+<p>A second lesson is that prompt engineering is a significant and non-trivial part of building an LLM application. The quality of the summary, flashcard, and chat outputs depended heavily on the exact wording of the system prompts and user prompts. Small changes — such as adding &quot;Return valid JSON only. Do not use markdown fences.&quot; — had large effects on output reliability.</p>
+<p>Finally, local AI inference is a promising but still maturing technology. The quality gap between <code>phi:latest</code> (1.6 GB) and <code>llama3.1:8b</code> (4.7 GB) is substantial. Designing the application to support any Ollama model rather than hardcoding a single model was the right architectural decision.</p>
+<hr>
+<h2 id="future-work">FUTURE WORK</h2>
+<h3 id="vector-based-retrieval-for-chat">Vector-Based Retrieval for Chat</h3>
+<p>Replacing the current token-scoring chunk retrieval with true semantic search using a local embedding model (such as <code>nomic-embed-text</code> via Ollama) and a vector store such as ChromaDB or a browser-side vector index would significantly improve chat response quality, especially for paraphrased questions that share few tokens with the source text.</p>
+<h3 id="higher-quality-text-to-speech">Higher-Quality Text-to-Speech</h3>
+<p>Integration with a dedicated local TTS engine — such as Coqui TTS or the Kokoro model — would dramatically improve the audio quality of the podcast playback feature. This is particularly important for users with dyslexia, for whom the podcast feature is most beneficial.</p>
+<h3 id="spaced-repetition-study-mode">Spaced Repetition Study Mode</h3>
+<p>The flashcard feature currently generates cards but does not track which cards the user has studied or how well they performed. Adding a spaced repetition study mode — where the user can flip cards, mark them as known or unknown, and have unknown cards resurface more frequently — would make LearnAble a complete study tool rather than just a generation tool.</p>
+<h3 id="multi-language-support">Multi-Language Support</h3>
+<p>LearnAble currently operates only in English. Many students study in multiple languages, and local models such as <code>llama3.1:8b</code> support multilingual output. Adding a language selector to the settings panel would significantly expand the accessible user base.</p>
+<h3 id="mobile-friendly-interface">Mobile-Friendly Interface</h3>
+<p>The current three-column layout is designed for desktop use. A responsive layout optimized for mobile or tablet devices would allow students to study on the go, which is an important use case for students who use tablets as their primary study device due to accessibility hardware.</p>
+<h3 id="annotation-and-highlighting">Annotation and Highlighting</h3>
+<p>Allowing users to highlight passages within the document preview and automatically generate flashcards or notes from the selected text would provide a more interactive study experience similar to tools like Hypothesis or Adobe Reader's annotation features.</p>
+<hr>
+<h2 id="references">REFERENCES</h2>
+<p>Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... &amp; Amodei, D. (2020). Language models are few-shot learners. <em>Advances in Neural Information Processing Systems</em>, 33, 1877–1901.</p>
+<p>Ebbinghaus, H. (1885). <em>Über das Gedächtnis: Untersuchungen zur experimentellen Psychologie</em>. Duncker &amp; Humblot. (Translated as <em>Memory: A Contribution to Experimental Psychology</em>, 1913.)</p>
+<p>Grand View Research. (2023). <em>Assistive technology market size, share &amp; trends analysis report by product, by disability type, by end use, by region, and segment forecasts, 2023–2030</em>. Grand View Research.</p>
+<p>Kornell, N. (2009). Optimising learning using flashcards: Spacing is more effective than cramming. <em>Applied Cognitive Psychology</em>, 23(9), 1297–1317.</p>
+<p>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>Advances in Neural Information Processing Systems</em>, 33, 9459–9474.</p>
+<p>National Center for Learning Disabilities. (2017). <em>Significant disproportionality in special education: Current trends and actions for impact</em>. NCLD.</p>
+<p>National Center for Education Statistics. (2022). <em>Students with disabilities</em>. U.S. Department of Education. Retrieved from https://nces.ed.gov/programs/coe/indicator/cgg</p>
+<p>Rello, L., &amp; Baeza-Yates, R. (2013). Good fonts for dyslexia. <em>Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility</em> (ASSETS '13). ACM.</p>
+<p>Wood, S. G., Moxley, J. H., Tighe, E. L., &amp; Wagner, R. K. (2018). Does use of text-to-speech and related read-aloud tools improve reading comprehension for students with reading disabilities? A meta-analysis. <em>Journal of Learning Disabilities</em>, 51(1), 73–84.</p>
+
+</body>
+</html>
